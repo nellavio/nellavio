@@ -109,7 +109,6 @@ export const AboutModal = ({ closeModal, returnFocusRef }: AboutModalProps) => {
               <li>Tailwind</li>
               <li>Shadcn</li>
               <li>Zustand</li>
-              <li>Apollo Client</li>
               <li>Recharts</li>
               <li>Better-Auth</li>
               <li>Vitest</li>
@@ -123,7 +122,7 @@ export const AboutModal = ({ closeModal, returnFocusRef }: AboutModalProps) => {
               <li>PostgreSQL</li>
               <li>Prisma</li>
               <li>Better-Auth</li>
-              <li>GraphQL</li>
+              <li>REST API</li>
             </ul>
           </div>
           <div className="text-primaryText text-base md:text-sm 1xl:text-base w-full text-left mt-2">

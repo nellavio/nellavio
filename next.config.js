@@ -16,7 +16,7 @@ const connectSrcDomains = [
     [
       "'self'",
       "https://raw.githubusercontent.com",
-      originOf("GRAPHQL_URL"),
+      originOf("API_URL"),
       originOf("NEXT_PUBLIC_AUTH_URL"),
       isDev && "http://localhost:4000",
     ].filter(Boolean),

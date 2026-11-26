@@ -34,23 +34,23 @@ const loadEnvFile = () => {
  */
 const checkBackendHealth = async (): Promise<{
   isOnline: boolean;
-  graphqlUrl: string | null;
+  apiUrl: string | null;
   authUrl: string | null;
   hasAuth: boolean;
 }> => {
-  const graphqlUrl = process.env.GRAPHQL_URL;
+  const apiUrl = process.env.API_URL;
   const authUrl = process.env.NEXT_PUBLIC_AUTH_URL;
 
-  if (!graphqlUrl) {
+  if (!apiUrl) {
     return {
       isOnline: false,
-      graphqlUrl: null,
+      apiUrl: null,
       authUrl: authUrl || null,
       hasAuth: Boolean(authUrl),
     };
   }
 
-  const healthUrl = graphqlUrl.replace("/graphql", "/health");
+  const healthUrl = `${apiUrl}/health`;
 
   try {
     const controller = new AbortController();
@@ -61,14 +61,14 @@ const checkBackendHealth = async (): Promise<{
 
     return {
       isOnline: response.ok,
-      graphqlUrl,
+      apiUrl,
       authUrl: authUrl || null,
       hasAuth: Boolean(authUrl),
     };
   } catch {
     return {
       isOnline: false,
-      graphqlUrl,
+      apiUrl,
       authUrl: authUrl || null,
       hasAuth: Boolean(authUrl),
     };
@@ -82,7 +82,7 @@ const checkBackendHealth = async (): Promise<{
 const buildModeSection = (
   status: Awaited<ReturnType<typeof checkBackendHealth>>,
 ): string => {
-  const authConfigured = status.graphqlUrl && status.hasAuth;
+  const authConfigured = status.apiUrl && status.hasAuth;
 
   /** When .env is configured and backend is online */
   if (status.isOnline && authConfigured) {
@@ -96,7 +96,7 @@ const buildModeSection = (
   /** When .env is configured but backend is offline */
   if (authConfigured) {
     return [
-      `⚠️  Backend unreachable at ${status.graphqlUrl}`,
+      `⚠️  Backend unreachable at ${status.apiUrl}`,
       "   ├─ Pages will fail to load data",
       "   ├─ Route protection: enabled (login not possible)",
       "   └─ Start the backend or remove env vars to use standalone mode",

@@ -1,17 +1,15 @@
-import { TypedDocumentNode } from "@apollo/client";
 import fs from "fs";
-import { headers } from "next/headers";
 import { NextResponse } from "next/server";
 import path from "path";
 
 import type { Notification } from "@/components/layout/navbar/hooks/useNotificationsData";
-import { NOTIFICATIONS_QUERY } from "@/queries/NotificationsQuery";
-import { client } from "@/services/apolloClient";
+import { apiFetch } from "@/services/apiFetch";
 import { hasValidBackendUrl } from "@/utils/presentationMode";
 
 /**
  * Notifications API route. Reads from backendBackup.json when no valid
- * backend URL is configured, otherwise queries GraphQL with fs fallback.
+ * backend URL is configured, otherwise queries the backend and returns
+ * an empty list when the backend request fails.
  */
 export async function GET() {
   try {
@@ -28,34 +26,17 @@ export async function GET() {
     }
 
     try {
-      const headersList = await headers();
-      const cookie = headersList.get("cookie") || "";
+      const notifications = await apiFetch<Notification[]>(
+        "/api/data/notifications",
+      );
 
-      const { data } = await client.query({
-        query: NOTIFICATIONS_QUERY as TypedDocumentNode<{
-          notifications: Notification[];
-        }>,
-        context: {
-          headers: { cookie },
-        },
-        fetchPolicy: "network-only",
-      });
-
-      return NextResponse.json(data?.notifications ?? []);
+      return NextResponse.json(notifications);
     } catch (backendError: unknown) {
       console.warn(
-        "[Backend Failed] Using backup data for notifications:",
+        "[Backend Failed] Returning empty notifications list:",
         backendError,
       );
-      const filePath = path.join(process.cwd(), "public", "backendBackup.json");
-      const fileContent = fs.readFileSync(filePath, "utf-8");
-      const allData = JSON.parse(fileContent);
-
-      if (!allData.notifications) {
-        throw new Error("No notifications found in backup data");
-      }
-
-      return NextResponse.json(allData.notifications);
+      return NextResponse.json([]);
     }
   } catch (error: unknown) {
     console.error("Error in notifications API route:", error);

@@ -7,7 +7,7 @@ import { routing } from "./i18n/routing";
 
 /**
  * Route protection modes:
- * - No env vars (GRAPHQL_URL, NEXT_PUBLIC_AUTH_URL) → standalone demo, no protection
+ * - No env vars (API_URL, NEXT_PUBLIC_AUTH_URL) → standalone demo, no protection
  * - Env vars configured → route protection enabled (redirects to /login)
  */
 
@@ -20,11 +20,11 @@ const isPublicPath = (pathname: string): boolean => {
   return publicPaths.some((path) => pathWithoutLocale.startsWith(path));
 };
 
-/** Returns true if both GRAPHQL_URL and NEXT_PUBLIC_AUTH_URL are configured */
+/** Returns true if both API_URL and NEXT_PUBLIC_AUTH_URL are configured */
 const isAuthConfigured = (): boolean => {
-  const graphqlUrl = process.env.GRAPHQL_URL;
+  const apiUrl = process.env.API_URL;
   const authUrl = process.env.NEXT_PUBLIC_AUTH_URL;
-  return Boolean(graphqlUrl && authUrl);
+  return Boolean(apiUrl && authUrl);
 };
 
 const proxy = (request: NextRequest) => {

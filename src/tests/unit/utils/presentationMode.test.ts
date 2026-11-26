@@ -11,33 +11,33 @@ describe("presentationMode utilities", () => {
   });
 
   describe("hasValidBackendUrl", () => {
-    it("returns false when GRAPHQL_URL is undefined", () => {
-      vi.stubEnv("GRAPHQL_URL", "");
+    it("returns false when API_URL is undefined", () => {
+      vi.stubEnv("API_URL", "");
       expect(hasValidBackendUrl()).toBe(false);
     });
 
-    it("returns false when GRAPHQL_URL is empty string", () => {
-      vi.stubEnv("GRAPHQL_URL", "");
+    it("returns false when API_URL is empty string", () => {
+      vi.stubEnv("API_URL", "");
       expect(hasValidBackendUrl()).toBe(false);
     });
 
     it("returns true for http:// URL", () => {
-      vi.stubEnv("GRAPHQL_URL", "http://localhost:4000/graphql");
+      vi.stubEnv("API_URL", "http://localhost:4000");
       expect(hasValidBackendUrl()).toBe(true);
     });
 
     it("returns true for https:// URL", () => {
-      vi.stubEnv("GRAPHQL_URL", "https://api.example.com/graphql");
+      vi.stubEnv("API_URL", "https://api.example.com");
       expect(hasValidBackendUrl()).toBe(true);
     });
 
     it("returns false for ftp:// URL", () => {
-      vi.stubEnv("GRAPHQL_URL", "ftp://files.example.com");
+      vi.stubEnv("API_URL", "ftp://files.example.com");
       expect(hasValidBackendUrl()).toBe(false);
     });
 
     it("returns false for invalid URL", () => {
-      vi.stubEnv("GRAPHQL_URL", "invalid");
+      vi.stubEnv("API_URL", "invalid");
       expect(hasValidBackendUrl()).toBe(false);
     });
   });
@@ -56,12 +56,12 @@ describe("presentationMode utilities", () => {
 
   describe("isPresentationMode", () => {
     it("returns true when no backend URL", () => {
-      vi.stubEnv("GRAPHQL_URL", "");
+      vi.stubEnv("API_URL", "");
       expect(isPresentationMode()).toBe(true);
     });
 
     it("returns false when valid backend URL exists", () => {
-      vi.stubEnv("GRAPHQL_URL", "http://localhost:4000/graphql");
+      vi.stubEnv("API_URL", "http://localhost:4000");
       expect(isPresentationMode()).toBe(false);
     });
   });

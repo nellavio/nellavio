@@ -1,8 +1,7 @@
-import { TypedDocumentNode } from "@apollo/client";
 import fs from "fs";
-import { DocumentNode } from "graphql";
-import { headers } from "next/headers";
 import path from "path";
+
+import { apiFetch } from "@/services/apiFetch";
 
 import type { AnalyticsViewProps } from "../components/views/analytics/types";
 import type { CalendarEvent } from "../components/views/calendar/types";
@@ -10,23 +9,7 @@ import type { Customer } from "../components/views/customers/types";
 import type { HomepageViewProps } from "../components/views/homepage/types";
 import type { OrderType } from "../components/views/orders/types";
 import type { Product } from "../components/views/products/types";
-import { ANALYTICS_QUERY } from "../queries/AnalyticsQuery";
-import { CUSTOMERS_QUERY } from "../queries/CustomersQuery";
-import { EVENTS_QUERY } from "../queries/EventsQuery";
-import { HOMEPAGE_QUERY } from "../queries/HomepageQuery";
-import { ORDERS_QUERY } from "../queries/OrdersQuery";
-import { PRODUCTS_QUERY } from "../queries/ProductsQuery";
 import { hasValidBackendUrl } from "../utils/presentationMode";
-import { client } from "./apolloClient";
-
-const QUERY_MAP: Record<string, DocumentNode> = {
-  analytics: ANALYTICS_QUERY,
-  events: EVENTS_QUERY,
-  customers: CUSTOMERS_QUERY,
-  homepage: HOMEPAGE_QUERY,
-  orders: ORDERS_QUERY,
-  products: PRODUCTS_QUERY,
-};
 
 interface PageDataMap {
   orders: OrderType[];
@@ -38,6 +21,15 @@ interface PageDataMap {
 }
 
 type PageName = keyof PageDataMap;
+
+const ENDPOINT_MAP: Record<PageName, string> = {
+  analytics: "/api/data/analytics",
+  events: "/api/data/events",
+  customers: "/api/data/customers",
+  homepage: "/api/data/homepage",
+  orders: "/api/data/orders",
+  products: "/api/data/products",
+};
 
 /**
  * Retrieves mock data from backendBackup.json for standalone mode.
@@ -62,12 +54,12 @@ const getBackupData = <T extends PageName>(pageName: T): PageDataMap[T] => {
 
 /**
  * Fetches dashboard data with automatic fallback to mock data.
- * Works in standalone mode (no backend) or connected mode (GraphQL backend).
+ * Works in standalone mode (no backend) or connected mode (REST backend).
  *
  * @template T - Page name type
  * @param {T} pageName - Page identifier ('orders' | 'customers' | 'products' | 'events' | 'analytics' | 'homepage')
  * @returns {Promise<PageDataMap[T]>} Strongly-typed page data
- * @throws {Error} If query not found or data invalid
+ * @throws {Error} If the backend request fails
  *
  * @see {@link https://github.com/nellavio/nellavio-backend Backend setup}
  */
@@ -78,25 +70,5 @@ export const getData = async <T extends PageName>(
     return getBackupData(pageName);
   }
 
-  const query = QUERY_MAP[pageName];
-  if (!query) {
-    throw new Error(`Query not found for page: ${pageName}`);
-  }
-
-  const headersList = await headers();
-  const cookie = headersList.get("cookie") || "";
-
-  const { data } = await client.query({
-    query: query as TypedDocumentNode<PageDataMap>,
-    context: {
-      headers: { cookie },
-    },
-    fetchPolicy: "no-cache",
-  });
-
-  if (!data) {
-    throw new Error(`No data returned for page: ${pageName}`);
-  }
-
-  return data[pageName];
+  return apiFetch<PageDataMap[T]>(ENDPOINT_MAP[pageName]);
 };

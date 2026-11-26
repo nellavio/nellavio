@@ -36,7 +36,7 @@ It will give you a solid head start and save a lot of development time by servin
 
 ## Tech stack
 
-React 19, Next.js 16, TypeScript, Tailwind 4, Shadcn UI, Zustand, Apollo Client, Recharts, Better-Auth, Vitest
+React 19, Next.js 16, TypeScript, Tailwind 4, Shadcn UI, Zustand, Recharts, Better-Auth, Vitest
 
 ## Features
 
@@ -116,7 +116,6 @@ Optionally, it can be connected to an associated Node.js backend, which enables 
 │   ├── hooks                     # Custom reusable hooks
 │   │   └── auth                  # Authentication hooks
 │   ├── i18n                      # Internationalization config
-│   ├── queries                   # GraphQL queries
 │   ├── services                  # Services utils
 │   ├── store                     # Zustand stores
 │   ├── styles                    # Themes and global styles
@@ -148,8 +147,8 @@ Follow the instructions in the backend README to initialize and seed the databas
 Create a `.env` file in your project root:
 
 ```env
-# Backend GraphQL API
-GRAPHQL_URL=http://localhost:4000/graphql
+# Backend REST API
+API_URL=http://localhost:4000
 
 # Better Auth Configuration
 NEXT_PUBLIC_AUTH_URL=http://localhost:4000/api/auth
@@ -180,7 +179,7 @@ The application automatically detects your configuration:
 
 **Backend online** (env vars set, backend running)
 
-- Fetches real data from GraphQL backend, route protection is enabled
+- Fetches real data from the REST backend, route protection is enabled
 - User Management page fetches real users via Better Auth admin API with persistent role assignment
 - `npm run build` and `npm start` treat pages as dynamic, fetching fresh data on each request
 
@@ -266,7 +265,7 @@ Out of the box, only the User Management page is restricted to admins. To add ro
 
 1. Use `useSession()` from `src/services/auth/auth-client.ts` to get the current user's role
 2. Check `session.data?.user?.role` and render an access denied screen or redirect if the role doesn't match
-3. For backend enforcement, check `context.session.user.role` in the GraphQL resolver or add a permission check using the roles defined in `src/access.ts` on the backend side
+3. For backend enforcement, check `request.session.user.role` in the backend route handler (the session is attached by the `verifySession` pre-handler) or add a permission check using the roles defined in `src/access.ts` on the backend side
 
 #### Change default settings
 

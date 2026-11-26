@@ -4,10 +4,10 @@
  */
 
 /**
- * Check if backend GraphQL URL is configured and valid
+ * Check if backend API URL is configured and valid
  */
 export const hasValidBackendUrl = (): boolean => {
-  const url = process.env.GRAPHQL_URL;
+  const url = process.env.API_URL;
   return !!url && (url.startsWith("http://") || url.startsWith("https://"));
 };
 
