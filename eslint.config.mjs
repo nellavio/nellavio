@@ -14,6 +14,7 @@ const eslintConfig = defineConfig([...nextVitals, ...nextTs, globalIgnores([
   'next-env.d.ts',
   '.husky/**',
   'coverage/**',
+  'storybook-static/**',
   '*.config.js',
   '*.config.mjs',
 ]), {

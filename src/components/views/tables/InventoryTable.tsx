@@ -2,13 +2,18 @@
 
 import {
   ColumnDef,
+  columnVisibilityFeature,
+  createPaginatedRowModel,
+  createSortedRowModel,
   flexRender,
-  getCoreRowModel,
-  getPaginationRowModel,
-  getSortedRowModel,
   PaginationState,
+  rowPaginationFeature,
+  rowSortingFeature,
+  sortFn_alphanumeric,
+  sortFn_text,
   SortingState,
-  useReactTable,
+  tableFeatures,
+  useTable,
 } from "@tanstack/react-table";
 import { useTranslations } from "next-intl";
 import * as React from "react";
@@ -33,6 +38,15 @@ import {
   PaginationNext,
   PaginationPrevious,
 } from "@/components/common/shadcn/pagination";
+
+const tableConfig = tableFeatures({
+  columnVisibilityFeature,
+  rowPaginationFeature,
+  rowSortingFeature,
+  paginatedRowModel: createPaginatedRowModel(),
+  sortedRowModel: createSortedRowModel(),
+  sortFns: { alphanumeric: sortFn_alphanumeric, text: sortFn_text },
+});
 
 type InventoryItem = {
   id: string;
@@ -279,7 +293,7 @@ export const InventoryTable = () => {
     });
 
   /** Column definitions with stock-level coloring and action buttons. */
-  const inventoryColumns: ColumnDef<InventoryItem>[] = [
+  const inventoryColumns: ColumnDef<typeof tableConfig, InventoryItem>[] = [
     {
       accessorKey: "id",
       header: "Inventory ID",
@@ -355,7 +369,8 @@ export const InventoryTable = () => {
   ];
 
   /** TanStack Table instance with sorting and client-side pagination. */
-  const inventoryTable = useReactTable({
+  const inventoryTable = useTable({
+    features: tableConfig,
     data: inventoryTableData,
     columns: inventoryColumns,
     state: {
@@ -364,9 +379,6 @@ export const InventoryTable = () => {
     },
     onSortingChange: setInventorySorting,
     onPaginationChange: setInventoryPagination,
-    getCoreRowModel: getCoreRowModel(),
-    getSortedRowModel: getSortedRowModel(),
-    getPaginationRowModel: getPaginationRowModel(),
   });
 
   return (
@@ -446,13 +458,13 @@ export const InventoryTable = () => {
           >
             <div className="text-sm text-secondaryText whitespace-nowrap max-sm:text-center">
               {t("showing")}{" "}
-              {inventoryTable.getState().pagination.pageIndex *
-                inventoryTable.getState().pagination.pageSize +
+              {inventoryTable.state.pagination.pageIndex *
+                inventoryTable.state.pagination.pageSize +
                 1}{" "}
               {t("to")}{" "}
               {Math.min(
-                (inventoryTable.getState().pagination.pageIndex + 1) *
-                  inventoryTable.getState().pagination.pageSize,
+                (inventoryTable.state.pagination.pageIndex + 1) *
+                  inventoryTable.state.pagination.pageSize,
                 inventoryTableData.length,
               )}{" "}
               {t("of")} {inventoryTableData.length} {t("results")}
@@ -470,8 +482,7 @@ export const InventoryTable = () => {
                   { length: inventoryTable.getPageCount() },
                   (_, i) => i,
                 ).map((pageIndex) => {
-                  const currentPage =
-                    inventoryTable.getState().pagination.pageIndex;
+                  const currentPage = inventoryTable.state.pagination.pageIndex;
                   const totalPages = inventoryTable.getPageCount();
 
                   /** Show first page, last page, current page, and pages around current */

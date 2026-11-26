@@ -1,3 +1,4 @@
+import { TypedDocumentNode } from "@apollo/client";
 import fs from "fs";
 import { DocumentNode } from "graphql";
 import { headers } from "next/headers";
@@ -85,8 +86,8 @@ export const getData = async <T extends PageName>(
   const headersList = await headers();
   const cookie = headersList.get("cookie") || "";
 
-  const { data } = await client.query<PageDataMap>({
-    query,
+  const { data } = await client.query({
+    query: query as TypedDocumentNode<PageDataMap>,
     context: {
       headers: { cookie },
     },

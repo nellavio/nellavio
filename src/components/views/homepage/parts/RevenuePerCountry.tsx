@@ -106,7 +106,7 @@ export const RevenuePerCountry = ({
                 <Geographies geography="/geographies.json">
                   {({ geographies }) =>
                     geographies.map((geo) => {
-                      const countryName = geo.properties.name;
+                      const countryName = geo.properties?.name;
                       if (countryName === "Antarctica") {
                         return null;
                       }
@@ -128,14 +128,11 @@ export const RevenuePerCountry = ({
                                   : "var(--color-mapCountryFill)"
                               }
                               tabIndex={-1}
-                              style={{
-                                default: { outline: "none" },
-                                hover: {
-                                  fill: HIGHLIGHT_COLOR,
-                                  outline: "none",
-                                },
-                                pressed: { outline: "none" },
-                              }}
+                              className={
+                                countryData
+                                  ? "outline-none"
+                                  : "outline-none [&:hover]:fill-chartPrimaryFill [&:hover:active]:fill-mapCountryFill"
+                              }
                             />
                           </TooltipTrigger>
                           <TooltipContent side="top" align="center">

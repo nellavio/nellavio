@@ -1,204 +1,144 @@
-.fc-scrollgrid-sync-table tbody tr:nth-child(6) {
-  @apply hidden;
+/**
+ * FullCalendar v7 theming.
+ *
+ * v7 replaced the semantic v6 class names (.fc-button, .fc-toolbar-title, ...)
+ * with generated ones. The "classic" theme colors are mapped onto the app tokens
+ * through the CSS variables below, and the remaining overrides target the
+ * calendar-* class names passed through the *Class options in CalendarView.tsx.
+ *
+ * The stock palette.css is deliberately not imported - this file replaces it.
+ */
+:root {
+  /* buttons */
+  --fc-classic-button: var(--color-calendarButtonBg);
+  --fc-classic-button-border: var(--color-calendarButtonBorder);
+  --fc-classic-button-strong: var(--color-calendarButtonBgHover);
+  --fc-classic-button-strong-border: var(--color-calendarButtonBorderHover);
+  --fc-classic-button-outline: var(--color-focusVisibleBorder);
+  --fc-classic-button-foreground: var(--color-primaryText);
+
+  /* primary */
+  --fc-classic-primary: var(--color-calendarMainColor);
+  --fc-classic-primary-foreground: var(--color-calendarEventText);
+
+  /* calendar content */
+  --fc-classic-event: var(--color-calendarMainColor);
+  --fc-classic-event-contrast: var(--color-calendarEventText);
+  --fc-classic-background-event: var(--color-calendarMainColor);
+  --fc-classic-background-event-opacity: 15%;
+  --fc-classic-background-event-foreground-opacity: 50%;
+  --fc-classic-highlight: var(--color-calendarHighlightBg);
+  --fc-classic-today: var(--color-calendarTodayBg);
+  --fc-classic-now: var(--color-calendarMainColor);
+
+  /* non-colors */
+  --fc-classic-small-dot-width: 8px;
+  --fc-classic-large-dot-width: 10px;
+
+  /* neutral backgrounds */
+  --fc-classic-background: var(--color-calendarBg);
+  --fc-classic-faint: var(--color-calendarFaintBg);
+  --fc-classic-muted: var(--color-calendarMutedBg);
+  --fc-classic-strong: var(--color-calendarStrongBg);
+
+  /* neutral foregrounds */
+  --fc-classic-foreground: var(--color-primaryText);
+  --fc-classic-faint-foreground: var(--color-secondaryText);
+  --fc-classic-muted-foreground: var(--color-secondaryText);
+
+  /* neutral borders */
+  --fc-classic-border: var(--color-calendarBorder);
+  --fc-classic-strong-border: var(--color-mainBorder);
 }
 
-.fc-button {
-  @apply border border-inputBorder placeholder-secondaryText text-primaryText hover:!border-inputBorderHover transition hover:bg-inputBgHover hover:!bg-outlinedButtonBgHover !bg-inputBg !border-inputBorder;
+.calendar {
+  container-type: inline-size;
 }
 
-.fc-button:focus-visible {
-  outline: 2px solid var(--color-focusVisibleBorder);
-  outline-offset: 0;
+/**
+ * FullCalendar sizes the view with an inline aspect-ratio. Capping its height
+ * would shrink the width through that ratio, so the ratio is replaced with an
+ * explicit height that keeps the same proportions up to the cap.
+ */
+.calendar > :has(> .calendar-view) {
+  aspect-ratio: auto !important;
+  height: min(calc(100cqi / 1.35), 35rem);
 }
 
-.fc-button-primary {
-  @apply !text-primaryText;
+.calendar-header-toolbar button + button {
+  margin-inline-start: -1px;
 }
 
-.fc th,
-.fc td,
-.fc table {
-  @apply border-calendarBorder;
+.calendar-header-toolbar button:hover,
+.calendar-header-toolbar button:focus-visible {
+  position: relative;
+  z-index: 1;
 }
 
-.fc td {
-  @apply max-h-12;
+:lang(en) .calendar-header-toolbar button {
+  text-transform: lowercase;
 }
 
-.fc-daygrid-day {
-  @apply hover:!bg-[rgb(255,255,255,0.02)] transition;
+.calendar-list-day-header {
+  background: linear-gradient(
+      var(--color-calendarListDayHeaderBg),
+      var(--color-calendarListDayHeaderBg)
+    )
+    var(--fc-classic-background);
 }
 
-.fc-day-disabled {
-  @apply !bg-[rgb(255,255,255,0.03)];
-}
-
-.fc-daygrid-block-event {
-  @apply bg-calendarMainColor border-none;
-}
-
-.fc-daygrid-event-dot {
-  @apply border-calendarMainColor;
-}
-
-.fc-list-event-dot {
-  @apply !border-calendarMainColor;
-}
-
-.fc-v-event {
-  @apply bg-calendarMainColor  border-none;
-}
-
-.fc-list-day-cushion,
-.fc-list-day {
-  @apply !border-calendarBorder !bg-calendarListDayHeaderBg;
-}
-
-.fc-list {
-  @apply !border-calendarBorder;
-}
-
-.fc {
-  --fc-page-bg-color: theme(colors.calendarBorder) !important;
-  --fc-list-event-hover-bg-color: rgb(255, 255, 255, 0.02);
-}
-
-.fc-day-today {
-  @apply hover:!bg-inputBg !bg-calendarTodayBg;
-}
-
-.fc-view-harness,
-.fc-scrollgrid-sync-table {
-  @apply max-h-140 md:max-h-220;
-}
-
-.fc-toolbar-title {
-  @apply text-primaryText;
-}
-
-.fc-col-header-cell-cushion {
-  @apply text-primaryText;
-}
-
-.fc-event-time,
-.fc-event-title {
-  @apply text-primaryText;
-}
-
-.fc-daygrid-day-number {
-  @apply text-primaryText;
-  font-size: 1.5rem;
-}
-
-.fc-cell-shaded {
-  @apply !bg-calendarListDayHeaderBg;
-}
-
-.fc-list-day-text,
-.fc-list-day-side-text,
-.fc-list-event-time,
-.fc-list-event-title,
-.fc-timegrid-axis-cushion,
-.fc-timegrid-slot-label-cushion {
-  @apply text-primaryText;
-}
-
-.fc-theme-standard .fc-scrollgrid {
-  @apply border-mainBorder;
-}
-
-.fc-listMonth-view {
-  @apply !border-mainBorder;
-}
-
-.fc-list-empty-cushion {
-  @apply text-primaryText;
-}
-
-.fc-list-empty {
-  @apply !bg-calendarListDayHeaderBg;
-}
-
-.fc-toolbar-chunk .fc-toolbar-title {
-  @apply capitalize;
-}
-
-.fc-daygrid-day-events a.fc-event {
-  height: 1.7rem;
-  padding-top: 0.1rem;
-  padding-left: 0.2rem;
-}
-
-.fc .fc-event:focus-visible {
-  outline: 2px solid var(--color-focusVisibleBorder);
-  outline-offset: 0;
-}
-
-.fc-daygrid-day-events .fc-event-main * {
-  color: white;
+@media (min-width: 48rem) {
+  .calendar > :has(> .calendar-view) {
+    height: min(calc(100cqi / 1.35), 55rem);
+  }
 }
 
 @media (max-width: 768px) {
-  .fc-media-screen {
-    height: 90rem;
-    max-height: 100dvh !important;
-    padding-left: 0 !important;
-    padding-right: 0 !important;
+  .calendar > :has(> .calendar-view) {
+    height: min(35rem, 100dvh);
   }
 
-  .fc-toolbar-chunk {
+  .calendar-header-toolbar {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0;
+    padding-left: 0;
+    padding-top: 1rem;
+    width: 100%;
+  }
+
+  .calendar-toolbar-section {
     display: flex;
     gap: 1rem;
     flex-wrap: wrap;
     margin-bottom: 1.5rem;
   }
 
-  .fc-header-toolbar {
-    display: flex;
-    flex-wrap: wrap;
-    padding-left: 0rem;
-    padding-top: 1rem;
-    width: 100%;
+  .calendar-today-button {
+    display: none;
   }
 
-  .fc-today-button {
-    display: none !important;
-  }
-
-  .fc-toolbar-title {
-    font-size: 1.1rem !important;
-  }
-
-  .fc-list-event-title,
-  .fc-list-event-graphic {
-    border-width: 0 !important;
+  .calendar-toolbar-title {
+    font-size: 1.1rem;
   }
 }
 
 @media (max-width: 640px) {
-  .fc-toolbar-chunk {
+  .calendar-header-toolbar {
+    max-width: 19.5rem;
+    margin-left: 0;
+  }
+
+  .calendar-toolbar-section {
     width: 49%;
   }
 
-  .fc-header-toolbar {
-    max-width: 19.5rem;
-    margin-left: 0rem;
-  }
-
-  .fc-list-event .fc-list-event-time {
-    min-width: 100%;
-  }
-
-  .fc-list-event {
+  .calendar-list-event {
     display: flex;
     flex-wrap: wrap;
   }
-}
 
-.fc .fc-list-sticky .fc-list-day > * {
-  position: relative;
-}
-
-.fc-daygrid-dot-event:hover {
-  background-color: var(--color-calendarEventBgHover);
+  .calendar-list-event-time {
+    min-width: 100%;
+  }
 }

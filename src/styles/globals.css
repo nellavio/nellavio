@@ -1,5 +1,7 @@
 @import "tailwindcss";
 @import "tw-animate-css";
+@import "@fullcalendar/react/skeleton.css";
+@import "@fullcalendar/react/themes/classic/theme.css" layer(components);
 @import "./themes/light.css";
 @import "./themes/dark.css";
 @import "./themes/authBgPattern.css";

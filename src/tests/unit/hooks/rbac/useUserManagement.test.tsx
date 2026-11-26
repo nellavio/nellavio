@@ -8,13 +8,11 @@ interface MockSession {
   error: null;
 }
 
-const mockUseSession = vi.fn(
-  (): MockSession => ({
-    data: null,
-    isPending: false,
-    error: null,
-  }),
-);
+const mockUseSession = vi.fn((): MockSession => ({
+  data: null,
+  isPending: false,
+  error: null,
+}));
 
 vi.mock("@/services/auth/auth-client", () => ({
   signIn: { email: vi.fn() },

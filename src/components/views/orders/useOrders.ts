@@ -1,13 +1,12 @@
 import {
   createColumnHelper,
-  getCoreRowModel,
-  getSortedRowModel,
-  useReactTable,
+  useTable as useTableInstance,
 } from "@tanstack/react-table";
 import { useTranslations } from "next-intl";
 import { useCallback, useEffect, useMemo, useState } from "react";
 
 import { useTable } from "@/hooks/useTable";
+import { AppTableFeatures, appTableFeatures } from "@/utils/tableFeatures";
 
 import {
   Filters,
@@ -27,9 +26,9 @@ import {
 export const useOrders = ({ orders }: useOrdersProps) => {
   const t = useTranslations("orders");
 
-  const columnHelper = createColumnHelper<Order>();
+  const columnHelper = createColumnHelper<AppTableFeatures, Order>();
 
-  const columns = [
+  const columns = columnHelper.columns([
     columnHelper.accessor("col1", {
       header: () => "ID",
     }),
@@ -52,7 +51,7 @@ export const useOrders = ({ orders }: useOrdersProps) => {
     columnHelper.accessor("col7", {
       header: () => t("tableHeader.status"),
     }),
-  ];
+  ]);
 
   const initialFilters = {
     startDate: "2023-02-04",
@@ -190,15 +189,14 @@ export const useOrders = ({ orders }: useOrdersProps) => {
     return result;
   }, [searchQuery, ordersData, getFilter]);
 
-  const table = useReactTable({
+  const table = useTableInstance({
+    features: appTableFeatures,
     data: filteredData,
     columns,
     state: {
       sorting,
     },
     onSortingChange: setSorting,
-    getCoreRowModel: getCoreRowModel(),
-    getSortedRowModel: getSortedRowModel(),
     debugTable: false,
   });
 

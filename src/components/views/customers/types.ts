@@ -1,5 +1,7 @@
 import { Table } from "@tanstack/react-table";
 
+import { AppTableFeatures } from "@/utils/tableFeatures";
+
 export interface CustomerModalProps {
   closeModal: () => void;
   customerData: CustomerColumns;
@@ -30,7 +32,7 @@ export interface SortDropdownProps {
 }
 
 export interface CustomersTableProps {
-  table: Table<CustomerColumns>;
+  table: Table<AppTableFeatures, CustomerColumns>;
   loading?: boolean;
 }
 

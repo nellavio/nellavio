@@ -2,12 +2,10 @@
 
 import {
   ColumnDef,
+  ColumnVisibilityState,
   flexRender,
-  getCoreRowModel,
-  getSortedRowModel,
   SortingState,
-  useReactTable,
-  VisibilityState,
+  useTable,
 } from "@tanstack/react-table";
 import { useTranslations } from "next-intl";
 import * as React from "react";
@@ -42,6 +40,7 @@ import {
   PopoverContent,
   PopoverTrigger,
 } from "@/components/common/shadcn/popover";
+import { AppTableFeatures, appTableFeatures } from "@/utils/tableFeatures";
 
 type User = {
   id: number;
@@ -187,12 +186,12 @@ export const UserTable = () => {
 
   const [userSorting, setUserSorting] = React.useState<SortingState>([]);
   const [userColumnVisibility, setUserColumnVisibility] =
-    React.useState<VisibilityState>({});
+    React.useState<ColumnVisibilityState>({});
   const [userRoleFilter, setUserRoleFilter] = React.useState<
     string | undefined
   >(undefined);
 
-  const userColumns: ColumnDef<User>[] = [
+  const userColumns: ColumnDef<AppTableFeatures, User>[] = [
     {
       accessorKey: "id",
       header: "ID",
@@ -291,7 +290,8 @@ export const UserTable = () => {
   }, [userRoleFilter]);
 
   /** TanStack Table instance with sorting and column visibility. */
-  const userTable = useReactTable({
+  const userTable = useTable({
+    features: appTableFeatures,
     data: filteredUserTableData,
     columns: userColumns,
     state: {
@@ -300,8 +300,6 @@ export const UserTable = () => {
     },
     onSortingChange: setUserSorting,
     onColumnVisibilityChange: setUserColumnVisibility,
-    getCoreRowModel: getCoreRowModel(),
-    getSortedRowModel: getSortedRowModel(),
   });
 
   return (

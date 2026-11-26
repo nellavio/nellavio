@@ -2,11 +2,15 @@
 
 import {
   ColumnDef,
+  columnVisibilityFeature,
+  createSortedRowModel,
   flexRender,
-  getCoreRowModel,
-  getSortedRowModel,
+  rowSortingFeature,
+  sortFn_alphanumeric,
+  sortFn_text,
   SortingState,
-  useReactTable,
+  tableFeatures,
+  useTable,
 } from "@tanstack/react-table";
 import { useTranslations } from "next-intl";
 import * as React from "react";
@@ -19,6 +23,13 @@ import {
   CardHeader,
   CardTitle,
 } from "@/components/common/shadcn/card";
+
+const tableConfig = tableFeatures({
+  columnVisibilityFeature,
+  rowSortingFeature,
+  sortedRowModel: createSortedRowModel(),
+  sortFns: { alphanumeric: sortFn_alphanumeric, text: sortFn_text },
+});
 
 type Product = {
   id: number;
@@ -164,7 +175,7 @@ export const BasicTable = () => {
   const [basicSorting, setBasicSorting] = React.useState<SortingState>([]);
 
   /** Column definitions for the basic product table. */
-  const basicColumns: ColumnDef<Product>[] = [
+  const basicColumns: ColumnDef<typeof tableConfig, Product>[] = [
     {
       accessorKey: "id",
       header: "ID",
@@ -203,15 +214,14 @@ export const BasicTable = () => {
   ];
 
   /** TanStack Table instance with sorting support. */
-  const basicTable = useReactTable({
+  const basicTable = useTable({
+    features: tableConfig,
     data: basicTableData,
     columns: basicColumns,
     state: {
       sorting: basicSorting,
     },
     onSortingChange: setBasicSorting,
-    getCoreRowModel: getCoreRowModel(),
-    getSortedRowModel: getSortedRowModel(),
   });
 
   return (

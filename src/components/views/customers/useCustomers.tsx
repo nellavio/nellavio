@@ -1,8 +1,6 @@
 import {
   createColumnHelper,
-  getCoreRowModel,
-  getSortedRowModel,
-  useReactTable,
+  useTable as useTableInstance,
 } from "@tanstack/react-table";
 import { useTranslations } from "next-intl";
 import { useCallback, useEffect, useMemo, useRef, useState } from "react";
@@ -10,10 +8,11 @@ import { useCallback, useEffect, useMemo, useRef, useState } from "react";
 import { SpinnerIcon } from "@/assets/icons/SpinnerIcon";
 import { useTable } from "@/hooks/useTable";
 import { exportToXLSX } from "@/utils/exportToXLSX";
+import { AppTableFeatures, appTableFeatures } from "@/utils/tableFeatures";
 
 import { Customer, CustomerColumns, CustomerFilters } from "./types";
 
-const columnHelper = createColumnHelper<CustomerColumns>();
+const columnHelper = createColumnHelper<AppTableFeatures, CustomerColumns>();
 
 const ImageCell = ({ src }: { src: string }) => {
   const [imageLoaded, setImageLoaded] = useState(false);
@@ -58,35 +57,36 @@ export const useCustomers = (customers: Customer[]) => {
   const tooltipRef = useRef<HTMLDivElement | null>(null);
 
   const customerColumns = useMemo(
-    () => [
-      columnHelper.accessor("col0", {
-        header: () => t("tableHeader.photo"),
-        enableSorting: false,
-        cell: ({ row }: { row: { original: CustomerColumns } }) => (
-          <ImageCell src={row.original.col0} />
-        ),
-      }),
-      columnHelper.accessor("col1", {
-        header: () => t("tableHeader.firstName"),
-      }),
-      columnHelper.accessor("col2", {
-        header: () => t("tableHeader.lastName"),
-      }),
-      columnHelper.accessor("col3", {
-        header: () => t("tableHeader.city"),
-      }),
-      columnHelper.accessor("col4", {
-        header: () => t("tableHeader.country"),
-      }),
-      columnHelper.accessor("col5", {
-        header: () => t("tableHeader.phone"),
-      }),
-      columnHelper.accessor("col6", {
-        header: () => t("tableHeader.totalBuys"),
-        cell: ({ row }: { row: { original: CustomerColumns } }) =>
-          `$${row.original.col6.toString()}`,
-      }),
-    ],
+    () =>
+      columnHelper.columns([
+        columnHelper.accessor("col0", {
+          header: () => t("tableHeader.photo"),
+          enableSorting: false,
+          cell: ({ row }: { row: { original: CustomerColumns } }) => (
+            <ImageCell src={row.original.col0} />
+          ),
+        }),
+        columnHelper.accessor("col1", {
+          header: () => t("tableHeader.firstName"),
+        }),
+        columnHelper.accessor("col2", {
+          header: () => t("tableHeader.lastName"),
+        }),
+        columnHelper.accessor("col3", {
+          header: () => t("tableHeader.city"),
+        }),
+        columnHelper.accessor("col4", {
+          header: () => t("tableHeader.country"),
+        }),
+        columnHelper.accessor("col5", {
+          header: () => t("tableHeader.phone"),
+        }),
+        columnHelper.accessor("col6", {
+          header: () => t("tableHeader.totalBuys"),
+          cell: ({ row }: { row: { original: CustomerColumns } }) =>
+            `$${row.original.col6.toString()}`,
+        }),
+      ]),
     [t],
   );
 
@@ -177,11 +177,10 @@ export const useCustomers = (customers: Customer[]) => {
     setFilter("country", undefined);
   };
 
-  const table = useReactTable({
+  const table = useTableInstance({
+    features: appTableFeatures,
     columns: customerColumns,
     data: paginatedData,
-    getCoreRowModel: getCoreRowModel(),
-    getSortedRowModel: getSortedRowModel(),
     state: { sorting },
     onSortingChange: setSorting,
   });

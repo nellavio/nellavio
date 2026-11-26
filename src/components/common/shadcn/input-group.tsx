@@ -175,12 +175,7 @@ const inputGroupButtonVariants = cva("", {
 
 interface InputGroupButtonProps extends React.ButtonHTMLAttributes<HTMLButtonElement> {
   variant?:
-    | "default"
-    | "destructive"
-    | "outline"
-    | "secondary"
-    | "ghost"
-    | "link";
+    "default" | "destructive" | "outline" | "secondary" | "ghost" | "link";
   size?: "xs" | "icon-xs" | "sm" | "icon-sm";
 }
 

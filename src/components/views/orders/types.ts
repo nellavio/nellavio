@@ -1,5 +1,7 @@
 import { Table } from "@tanstack/react-table";
 
+import { AppTableFeatures } from "@/utils/tableFeatures";
+
 export interface Order {
   col1: number;
   col2: string;
@@ -44,7 +46,7 @@ export interface OrdersSelectsProps {
 }
 
 export interface OrdersTableProps {
-  table: Table<Order>;
+  table: Table<AppTableFeatures, Order>;
   currentPage: number;
   itemsPerPage: number;
   loading?: boolean;

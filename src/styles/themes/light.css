@@ -43,6 +43,7 @@
   --color-tabLineInactiveText: rgb(107, 114, 128);
   --color-tabLineInactiveTextHover: rgb(75, 85, 99);
   --color-tabDefaultInactiveTextHover: rgb(0, 0, 0, 0.9);
+  --color-calendarEventText: rgb(255, 255, 255);
 
   /* Icons */
   --color-grayIcon: rgb(0, 0, 0, 0.7);
@@ -98,7 +99,18 @@
   --color-dropdownBgHover: rgb(244, 245, 247);
   --color-calendarTodayBg: rgb(222, 194, 242, 0.15);
   --color-calendarListDayHeaderBg: rgb(0, 0, 0, 0.01);
-  --color-calendarEventBgHover: rgb(0, 0, 0, 0.03);
+  --color-calendarBg: rgb(255, 255, 255);
+  --color-calendarButtonBg: rgb(240, 240, 245, 0.1);
+  --color-calendarButtonBgHover: rgb(249, 250, 251);
+  --color-calendarHighlightBg: rgb(188, 232, 241, 0.3);
+  --color-calendarFaintBg: rgb(255, 255, 255, 0.02);
+  --color-calendarMutedBg: rgb(0, 0, 0, 0.03);
+  --color-calendarStrongBg: rgb(0, 0, 0, 0.01);
+  --color-calendarDayBgHover: rgb(255, 255, 255, 0.02);
+  --color-calendarDayDisabledBg: rgb(255, 255, 255, 0.03);
+  --color-calendarTodayBgHover: rgb(240, 240, 245, 0.1);
+  --color-calendarListNoEventsBg: rgb(0, 0, 0, 0.01);
+  --color-calendarAllDayDividerBg: rgb(0, 0, 0, 0.01);
   --color-chartPrimaryBg: rgb(118, 167, 247);
   --color-chartSecondaryBg: rgb(125, 214, 230);
   --color-chartPrimaryFill: #6699ec;
@@ -190,6 +202,8 @@
   --color-inputBorderHover: rgb(0, 0, 0, 0.3);
   --color-inputBorderFocus: rgb(0, 0, 0, 0.4);
   --color-calendarBorder: rgb(0, 0, 0, 0.1);
+  --color-calendarButtonBorder: rgb(0, 0, 0, 0.15);
+  --color-calendarButtonBorderHover: rgb(0, 0, 0, 0.3);
   --color-cardBorder: rgb(0, 0, 0, 0.06);
   --color-submenuTreeLine: rgb(0, 0, 0, 0.1);
   --color-themeToggleActiveBorder: rgb(0, 0, 0, 0.1);

@@ -4,11 +4,8 @@ import {
   ColumnDef,
   ColumnFiltersState,
   flexRender,
-  getCoreRowModel,
-  getFilteredRowModel,
-  getSortedRowModel,
   SortingState,
-  useReactTable,
+  useTable,
 } from "@tanstack/react-table";
 import { useTranslations } from "next-intl";
 import * as React from "react";
@@ -26,6 +23,7 @@ import {
 } from "@/components/common/shadcn/card";
 import { Checkbox } from "@/components/common/shadcn/checkbox";
 import { Input } from "@/components/common/shadcn/input";
+import { AppTableFeatures, appTableFeatures } from "@/utils/tableFeatures";
 
 type Transaction = {
   id: string;
@@ -205,7 +203,7 @@ export const AdvancedTable = () => {
   const [globalFilter, setGlobalFilter] = React.useState("");
 
   /** Column definitions with row selection, status badges, and action buttons. */
-  const advancedColumns: ColumnDef<Transaction>[] = [
+  const advancedColumns: ColumnDef<AppTableFeatures, Transaction>[] = [
     {
       id: "select",
       header: ({ table }) => (
@@ -297,7 +295,8 @@ export const AdvancedTable = () => {
   ];
 
   /** TanStack Table instance with sorting, filtering, and row selection. */
-  const advancedTable = useReactTable({
+  const advancedTable = useTable({
+    features: appTableFeatures,
     data: advancedTableData,
     columns: advancedColumns,
     state: {
@@ -311,9 +310,6 @@ export const AdvancedTable = () => {
     onSortingChange: setAdvancedSorting,
     onColumnFiltersChange: setColumnFilters,
     onGlobalFilterChange: setGlobalFilter,
-    getCoreRowModel: getCoreRowModel(),
-    getSortedRowModel: getSortedRowModel(),
-    getFilteredRowModel: getFilteredRowModel(),
   });
 
   return (

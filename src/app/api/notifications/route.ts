@@ -1,3 +1,4 @@
+import { TypedDocumentNode } from "@apollo/client";
 import fs from "fs";
 import { headers } from "next/headers";
 import { NextResponse } from "next/server";
@@ -30,8 +31,10 @@ export async function GET() {
       const headersList = await headers();
       const cookie = headersList.get("cookie") || "";
 
-      const { data } = await client.query<{ notifications: Notification[] }>({
-        query: NOTIFICATIONS_QUERY,
+      const { data } = await client.query({
+        query: NOTIFICATIONS_QUERY as TypedDocumentNode<{
+          notifications: Notification[];
+        }>,
         context: {
           headers: { cookie },
         },

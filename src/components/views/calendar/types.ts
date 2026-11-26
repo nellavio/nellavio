@@ -1,4 +1,4 @@
-import { EventApi } from "@fullcalendar/core";
+import { EventApi } from "@fullcalendar/react";
 import { RefObject } from "react";
 
 export type CalendarEvent = {

@@ -1,6 +1,10 @@
-import { DateSelectArg, EventClickArg, EventDropArg } from "@fullcalendar/core";
-import { EventImpl } from "@fullcalendar/core/internal";
-import { EventResizeDoneArg } from "@fullcalendar/interaction";
+import {
+  DateSelectInfo,
+  EventApi,
+  EventClickInfo,
+  EventDropInfo,
+  EventResizeDoneInfo,
+} from "@fullcalendar/react";
 import { useTranslations } from "next-intl";
 import { useCallback, useEffect, useRef, useState } from "react";
 
@@ -81,7 +85,7 @@ export const useCalendar = ({ calendarEvents }: CalendarViewProps) => {
   const showToast = useToastStore((s) => s.showToast);
   const [currentEvents, setCurrentEvents] = useState<CalendarEvent[]>([]);
   const [modalOpen, setModalOpen] = useState(false);
-  const [selectedEvent, setSelectedEvent] = useState<EventImpl | null>(null);
+  const [selectedEvent, setSelectedEvent] = useState<EventApi | null>(null);
   const [currentAction, setCurrentAction] = useState<CalendarAction>(null);
   const [eventTitle, setEventTitle] = useState("");
   const hours = Array.from({ length: 9 }, (_, i) => `${i + 8}:00`);
@@ -192,7 +196,7 @@ export const useCalendar = ({ calendarEvents }: CalendarViewProps) => {
     showToast,
   ]);
 
-  const handleDateSelect = (selectInfo: DateSelectArg) => {
+  const handleDateSelect = (selectInfo: DateSelectInfo) => {
     handleAddEventModalOpen(selectInfo.startStr);
     const calendarApi = selectInfo.view.calendar;
     calendarApi.unselect();
@@ -223,21 +227,21 @@ export const useCalendar = ({ calendarEvents }: CalendarViewProps) => {
     setModalOpen(false);
   };
 
-  const handleEventClick = (clickInfo: EventClickArg) => {
+  const handleEventClick = (clickInfo: EventClickInfo) => {
     lastFocusedElementRef.current = document.activeElement as HTMLElement;
     setSelectedEvent(clickInfo.event);
     setModalOpen(true);
     setCurrentAction("delete");
   };
 
-  const handleEventDrop = (dropInfo: EventDropArg) => {
+  const handleEventDrop = (dropInfo: EventDropInfo) => {
     const { title, start } = dropInfo.event;
     const dateLabel = start ? formatEventDateTime(start) : "";
     showToast("success", "Event moved", `"${title}" moved to ${dateLabel}`);
     return true;
   };
 
-  const handleEventResize = (resizeInfo: EventResizeDoneArg) => {
+  const handleEventResize = (resizeInfo: EventResizeDoneInfo) => {
     window.confirm(
       `Change '${resizeInfo.event.title}' to end at ${resizeInfo.event.end}?`,
     );
